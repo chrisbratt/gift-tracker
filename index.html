@@ -114,11 +114,11 @@ main{width:var(--w);margin:auto;padding:10px 0 100px}
 .sub .both{color:#8a6a10;font-weight:800}
 .notes{font-size:12.5px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
-.steps{display:flex;margin-top:7px;gap:3px}
-.step{flex:1;border:0;min-height:32px;padding:0 6px 0 14px;display:flex;align-items:center;justify-content:center;gap:5px;background:var(--soft);color:var(--mute);font:800 12.5px Nunito,sans-serif;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%)}
-.step:first-child{padding-left:8px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);border-radius:8px 0 0 8px}
-.step:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,10px 50%);border-radius:0 8px 8px 0}
-.step svg{width:15px;height:15px;flex:none}
+.card{display:flex;flex-direction:column}.steps{display:flex;margin-top:auto;padding-top:6px;gap:2px;max-width:330px;width:100%}
+.step{flex:1;border:0;min-height:26px;padding:0 4px 0 10px;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--soft);color:var(--mute);font:800 11.5px Nunito,sans-serif;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%,7px 50%)}
+.step:first-child{padding-left:6px;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%);border-radius:6px 0 0 6px}
+.step:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,7px 50%);border-radius:0 6px 6px 0}
+.step svg{width:14px;height:14px;flex:none}
 .step.done{background:var(--pine2);color:#fff}
 .wrapped .step.done{background:var(--gold);color:#3b2a00}
 .step:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--gold)}
@@ -156,7 +156,7 @@ label.inl input{width:20px;height:20px;accent-color:#c99a1f}
  .sec{padding:0 5px 5px;border-radius:14px}.sec h2{font-size:18px}.sec>button svg.ic{width:26px;height:26px}
  .rows,.prow,.col{gap:6px}.pst .v{font-size:19px}.pr3{gap:8px}
  .card{padding:8px 8px 7px}.card h3{font-size:14.5px}.sub{font-size:12px}
- .step{padding:0 2px 0 10px;min-height:32px}.step:first-child{padding-left:2px}.step span{display:none}.step svg{width:16px;height:16px}
+ .step{padding:0 2px 0 8px;min-height:28px}.step:first-child{padding-left:2px}.step span{display:none}.step svg{width:15px;height:15px}
 }
 @media(min-width:641px){.bin{grid-template-columns:auto 1fr auto}.bsecs{grid-column:auto;display:flex;flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}*{transition:none!important}}
@@ -372,7 +372,7 @@ function card(g){
    <h3>${g.main?'<span class="star" title="Main gift">★</span>':""}${hi(g.item)}</h3>
    ${bits.length?`<div class="sub">${bits.join("<span>·</span>")}</div>`:""}
    ${g.notes?`<div class="notes">${hi(g.notes)}</div>`:""}
-   <div class="steps" role="group" aria-label="Status">${STEPS.map((st,i)=>i===0?"":`<button class="step${i<=g.status?" done":""}" data-step="${i}" aria-pressed="${i<=g.status}" aria-label="${st}${i===g.status?" (tap to undo)":""}">${i<=g.status?TICK:ICONS[i]}<span>${st}</span></button>`).join("")}</div></article>`;
+   <div class="steps" role="group" aria-label="Status">${STEPS.map((st,i)=>i===0?"":`<button class="step${i<=g.status?" done":""}" data-step="${i}" aria-pressed="${i<=g.status}" aria-label="${st}${i===g.status?" (tap to undo)":""}">${ICONS[i]}<span>${st}</span></button>`).join("")}</div></article>`;
 }
 
 function rowsFor(sec,L){
