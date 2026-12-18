@@ -227,7 +227,9 @@ const parsePrice=s=>{const n=parseFloat(String(s??"").replace(/[^0-9.\-]/g,""));
 const store=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}return v};
 let mcp=null,gifts=[],loaded=false,F={todo:"all",q:""},scope=[],shown=0,tabNames=[];
 let view=store("giftsView")||"Cooper";if(!VIEWS.includes(view))view="Cooper";
-let tab=store("giftsTab")||"From Santa";
+let tab=store("giftsTab")||"From Santa",ttab=store("giftsTTab")||"overview";
+const TT=[["overview","Overview"],["0","To order"],["1","On the way"],["2","To wrap"],["3","Wrapped"]];
+const cur=()=>view==="Tracker"?ttab:tab;
 let selMode=false;const sel=new Set();
 
 const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)};
@@ -346,8 +348,6 @@ function tracker(){
   const secs=[...SECNAMES.slice(0,4),...new Set(gifts.map(g=>g.section).filter(x=>!SECNAMES.includes(x))),"To sort"].filter(n=>gifts.some(g=>g.section===n));
   const pl=(L,l,s)=>`<div class="pl${s===3?" w":""}"><span>${l}</span><div class="bar"><i style="width:${L.length?at(L,s)/L.length*100:0}%"></i></div><span>${at(L,s)}/${L.length}</span></div>`;
   const prog=L=>`<div class="prog">${pl(L,"Ordered",1)}${pl(L,"Delivered",2)}${pl(L,"Wrapped",3)}</div>`;
-  const todo=gifts.filter(g=>g.status===0).sort((a,b)=>order(a)-order(b)),way=gifts.filter(g=>g.status===1),wrap=gifts.filter(g=>g.status===2);
-  const list=(t,L,none)=>`<div class="gh"><span>${t}</span><span>${L.length}</span></div><div class="group">${L.map(g=>row(g,true)).join("")||`<div class="empty">${none}</div>`}</div>`;
   return `<div class="tiles"><div>Ordered<b>${money(ord)}</b></div><div>Everything<b>${money(all)}</b></div><div>Still to order<b>${money(all-ord)}</b></div></div>
   <div class="gh"><span>Everyone</span><span>${gifts.length} gifts</span></div><div class="group">${prog(gifts)}</div>
   ${KIDS.map(k=>{const L=mineOf(k);return `<div class="gh"><span style="color:${KCOL[k]}">${k}</span><span>${money(kidTot(gifts,k,1))} of ${money(kidTot(gifts,k))}</span></div><div class="group">${prog(L)}</div>`}).join("")}
@@ -355,7 +355,7 @@ function tracker(){
   <div class="group tbl"><table><tr><th></th>${KIDS.map(k=>`<th>${k}</th>`).join("")}<th>Total</th></tr>
   ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(n)}<br><small>${L.length} gifts</small></td>${KIDS.map(k=>`<td>${money(kidTot(L,k))}</td>`).join("")}<td><b>${money(sumP(L))}</b></td></tr>`}).join("")}
   <tr class="t"><td>Total</td>${KIDS.map(k=>`<td>${money(kidTot(gifts,k))}</td>`).join("")}<td>${money(all)}</td></tr></table></div>
-  ${list("Still to order",todo,"Everything is ordered.")}${list("On the way",way,"Nothing waiting for delivery.")}${list("To wrap",wrap,"Nothing waiting to be wrapped.")}`;
+`;
 }
 
 function nav(){
@@ -378,11 +378,17 @@ function render(){
   const L=mine.filter(match);shown=L.length;filters();
   const secs=[...SECNAMES.slice(0,4),...new Set(gifts.map(g=>g.section).filter(s=>!SECNAMES.includes(s))),"To sort"].filter(n=>n!=="To sort"||mine.some(g=>g.section==="To sort"));
   if(!secs.includes(tab))tab="From Santa";
-  tabNames=secs;
-  const showTabs=kidView&&!filtering;
-  $("stabsBar").hidden=!showTabs;
-  if(showTabs)$("stabs").innerHTML=secs.map(n=>`<button class="stab" role="tab" aria-selected="${n===tab}" data-tab="${esc(n)}">${esc(SHORT[n]||n)}<b>${mine.filter(g=>g.section===n).length}</b></button>`).join("");
-  if(!kidView&&!filtering){$("out").innerHTML=tracker();return}
+  if(!TT.some(t=>t[0]===ttab))ttab="overview";
+  tabNames=kidView?secs:TT.map(t=>t[0]);
+  $("stabsBar").hidden=filtering;
+  if(!filtering)$("stabs").innerHTML=kidView?secs.map(n=>`<button class="stab" role="tab" aria-selected="${n===tab}" data-tab="${esc(n)}">${esc(SHORT[n]||n)}<b>${mine.filter(g=>g.section===n).length}</b></button>`).join("")
+    :TT.map(([k,l])=>`<button class="stab" role="tab" aria-selected="${k===ttab}" data-tab="${k}">${l}${k==="overview"?"":`<b>${gifts.filter(g=>g.status===+k).length}</b>`}</button>`).join("");
+  if(!kidView&&!filtering){
+    if(ttab==="overview"){$("out").innerHTML=tracker();return}
+    const st=+ttab,S=gifts.filter(g=>g.status===st);
+    const h=secs.map(n=>{const l=S.filter(g=>g.section===n).sort((a,b)=>order(a)-order(b));if(!l.length)return "";
+      return `<div class="gh"><span>${esc(n)}</span><span>${l.length} · ${money(sumP(l))}</span></div><div class="group">${l.map(g=>row(g,true)).join("")}</div>`}).join("");
+    $("out").innerHTML=h||`<div class="msg">Nothing ${esc(TT.find(t=>t[0]===ttab)[1].toLowerCase())} right now.</div>`;return}
   if(filtering){
     let h=secs.map(n=>{const l=L.filter(g=>g.section===n).sort((a,b)=>order(a)-order(b));if(!l.length)return "";
       return `<div class="gh"><span>${esc(n)}</span><span>${l.length}</span></div><div class="group">${l.map(g=>row(g,!kidView)).join("")}</div>`}).join("");
@@ -396,7 +402,7 @@ function render(){
 }
 
 function setView(v){view=v;store("giftsView",v);if(v==="Tracker"&&selMode){selMode=false;sel.clear()}render();scrollTo(0,0)}
-function setTab(t,dir){tab=t;store("giftsTab",t);render();
+function setTab(t,dir){if(view==="Tracker"){ttab=t;store("giftsTTab",t)}else{tab=t;store("giftsTab",t)}render();
   const top=$("stabsBar").offsetTop;if(scrollY>top)scrollTo(0,top);
   const b=document.querySelector(".stab[aria-selected=true]");b&&b.scrollIntoView({inline:"nearest",block:"nearest"});
   if(dir){const o=$("out");o.classList.remove("swl","swr");void o.offsetWidth;o.classList.add(dir>0?"swl":"swr")}}
@@ -421,7 +427,7 @@ document.addEventListener("click",e=>{
   if(x.closest("#retry")){$("out").innerHTML="";setStatus("Connecting…");load(true);return}
   const t=x.closest("[data-todo]");if(t){F.todo=t.dataset.todo;render();return}
   const vw=x.closest("[data-view]");if(vw){if(vw.dataset.view!==view)setView(vw.dataset.view);return}
-  const tb=x.closest("[data-tab]");if(tb){const i=tabNames.indexOf(tb.dataset.tab),j=tabNames.indexOf(tab);if(i!==j)setTab(tb.dataset.tab,i>j?1:-1);return}
+  const tb=x.closest("[data-tab]");if(tb){const i=tabNames.indexOf(tb.dataset.tab),j=tabNames.indexOf(cur());if(i!==j)setTab(tb.dataset.tab,i>j?1:-1);return}
   const rw=x.closest(".row");if(!rw||!mcp)return;const g=byId(rw.dataset.id);if(!g||g._busy)return;
   if(selMode){sel.has(g.id)?sel.delete(g.id):sel.add(g.id);render();return}
   const st=x.closest("[data-step]");if(st){const i=+st.dataset.step,n=i===g.status?i-1:i;change([[g,{status:n}]],g.item+": "+STEPS[n]);return}
@@ -430,9 +436,9 @@ document.addEventListener("click",e=>{
 
 /* swipe between section tabs */
 let sw=null;
-document.addEventListener("touchstart",e=>{if(e.touches.length!==1||view==="Tracker"||$("stabsBar").hidden||e.target.closest("header,.stabs,nav,dialog,.bulk"))return;sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener("touchstart",e=>{if(e.touches.length!==1||$("stabsBar").hidden||e.target.closest("header,.stabs,nav,dialog,.bulk"))return;sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
 document.addEventListener("touchend",e=>{if(!sw)return;const s0=sw;sw=null;if(drag||selMode)return;const t=e.changedTouches[0],dx=t.clientX-s0.x,dy=t.clientY-s0.y;
-  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-s0.t<700){const i=tabNames.indexOf(tab)+(dx<0?1:-1);if(i>=0&&i<tabNames.length)setTab(tabNames[i],dx<0?1:-1)}},{passive:true});
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-s0.t<700){const i=tabNames.indexOf(cur())+(dx<0?1:-1);if(i>=0&&i<tabNames.length)setTab(tabNames[i],dx<0?1:-1)}},{passive:true});
 
 /* hold a gift (or press and move with a mouse) to drag it onto a section tab or another gift */
 let drag=null;
@@ -452,7 +458,7 @@ document.addEventListener("pointermove",e=>{
     drag.on=true;drag.rw.classList.remove("lift");const r=drag.rw.getBoundingClientRect();drag.dx=drag.x-r.left;drag.dy=drag.y-r.top;
     drag.ghost=drag.rw.cloneNode(true);drag.ghost.classList.add("ghost");drag.ghost.style.width=r.width+"px";document.body.appendChild(drag.ghost);drag.rw.classList.add("dragging")}
   drag.ghost.style.left=(e.clientX-drag.dx)+"px";drag.ghost.style.top=(e.clientY-drag.dy)+"px";
-  const el=document.elementFromPoint(e.clientX,e.clientY);let t=el&&(el.closest("[data-tab]")||el.closest(".row"));
+  const el=document.elementFromPoint(e.clientX,e.clientY);let t=el&&((view!=="Tracker"&&el.closest("[data-tab]"))||el.closest(".row"));
   if(t&&t.classList.contains("row")){const o=byId(t.dataset.id);if(!o||o===drag.g||o._busy||t===drag.rw)t=null}
   if(t&&t.dataset.tab===drag.g.section)t=null;
   if(drag.over!==t){drag.over&&drag.over.classList.remove("over");t&&t.classList.add("over");drag.over=t}
