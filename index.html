@@ -313,7 +313,7 @@ const sumP=(L,ord)=>L.reduce((a,g)=>a+(ord&&g.status<1?0:(g.price||0)),0);
 const at=(L,s)=>L.filter(g=>g.status>=s).length;
 
 function header(){
-  $("title").textContent=view==="Tracker"?"Christmas tracker":view;
+  $("title").textContent=view;
   if(!loaded){$("sum").innerHTML="";return}
   const L=view==="Tracker"?gifts:mineOf(view),n=L.length||1;
   const ord=view==="Tracker"?sumP(gifts,1):kidTot(gifts,view,1),all=view==="Tracker"?sumP(gifts):kidTot(gifts,view);
