@@ -58,7 +58,24 @@ button{cursor:pointer}
 .heads .o{background:var(--oph)}.heads .c{background:var(--coo)}
 
 main{width:var(--w);margin:auto;padding:10px 0 100px}
-.sum{font-size:14px;opacity:.9;margin:2px 2px 4px}.sum b{color:var(--gold);font-weight:800}
+.prog{all:unset;box-sizing:border-box;display:block;width:100%;background:#ffffff0f;border:1px solid #ffffff1c;border-radius:16px;padding:12px 14px 10px;cursor:pointer;margin:2px 0 4px}
+.prog:focus-visible{outline:3px solid var(--gold)}
+.pr3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pst .l{font-size:13px;font-weight:700;opacity:.85}
+.pst .v{font:600 22px/1.1 Fredoka,sans-serif;margin:2px 0 6px}.pst .v small{font:700 13px Nunito,sans-serif;opacity:.7}
+.pbar{height:7px;background:#ffffff22;border-radius:9px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:9px}
+.pst:nth-child(1) .pbar i{background:#f08a96}.pst:nth-child(2) .pbar i{background:#7fd3a8}.pst:nth-child(3) .pbar i{background:var(--gold)}
+.pfoot{display:flex;justify-content:space-between;gap:8px;font-size:13px;opacity:.85;margin-top:10px;flex-wrap:wrap}.pfoot b{color:var(--gold)}.pfoot u{text-underline-offset:3px;font-weight:700}
+.st h3{font:600 18px Fredoka,sans-serif;margin:6px 0 0}
+.st table{width:100%;border-collapse:collapse;font-size:14px}.st table+table{margin-top:10px}
+.st th,.st td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.st th:first-child,.st td:first-child{text-align:left;white-space:normal}
+.st th{font-size:12px;color:var(--mute);font-weight:800}
+.st tr.t td{font-weight:800;border-bottom:0}
+.st .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st .big div{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--mute)}
+.st .big b{display:block;font:800 18px Nunito,sans-serif;color:var(--ink)}
+.col{display:grid;gap:8px;align-content:start}
 .msg{background:#ffffff12;border:1px solid #ffffff2a;border-radius:16px;padding:18px;margin:10px 0}
 .msg.err{border-color:var(--berry)}
 
@@ -73,14 +90,10 @@ main{width:var(--w);margin:auto;padding:10px 0 100px}
 .sec.shut .chev{transform:rotate(-90deg)}
 .sec.shut .body{display:none}
 .sec.shut{padding-bottom:0}
-.stot{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;opacity:.8;margin:-4px 0 8px;text-align:center}
-.stot b{font-weight:800}
 .rows{display:grid;gap:8px}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .prow .span{grid-column:1/-1}
-.slot{min-height:40px;border:2px dashed transparent;border-radius:12px}
-.dragmode .slot{border-color:#ffffff66;min-height:56px}
-.filtering .stot{display:none}
+.slot{min-height:56px;border:2px dashed #ffffff66;border-radius:12px}
 .slot.over{background:#ffffff30;border-color:var(--gold)}
 .zone{display:none}
 .dragmode .zone{display:block}
@@ -141,7 +154,7 @@ label.inl input{width:20px;height:20px;accent-color:#c99a1f}
  .tb h1{font-size:24px}
  .heads div{padding:4px 8px;flex-direction:column;align-items:flex-start;gap:0}.heads strong{font-size:16px}.heads span{font-size:12px}
  .sec{padding:0 5px 5px;border-radius:14px}.sec h2{font-size:18px}.sec>button svg.ic{width:26px;height:26px}
- .rows,.prow{gap:6px}
+ .rows,.prow,.col{gap:6px}.pst .v{font-size:19px}.pr3{gap:8px}
  .card{padding:8px 8px 7px}.card h3{font-size:14.5px}.sub{font-size:12px}
  .step{padding:0 2px 0 10px;min-height:32px}.step:first-child{padding-left:2px}.step span{display:none}.step svg{width:16px;height:16px}
 }
@@ -168,7 +181,7 @@ label.inl input{width:20px;height:20px;accent-color:#c99a1f}
   </div>
 </div>
 <main>
-  <p class="sum" id="sum"></p>
+  <button class="prog" id="prog" aria-label="Progress. Tap to see all totals"></button>
   <div id="out"></div>
 </main>
 
@@ -200,6 +213,7 @@ label.inl input{width:20px;height:20px;accent-color:#c99a1f}
     <div class="acts"><button value="no">Keep it</button><button value="yes" class="pri" style="background:var(--berry);border-color:var(--berry)">Delete</button></div>
   </form>
 </dialog>
+<dialog id="stats"><form class="f st" method="dialog"><h2>All totals</h2><div id="statsBody"></div><div class="acts"><button class="pri">Done</button></div></form></dialog>
 <div class="bulk" id="bulk" hidden><div class="bin"><span id="bCount">0 selected</span><span id="bSecs" class="bsecs"></span><button id="bCancel" class="bx">Done</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -313,11 +327,30 @@ const totLine=(list,k)=>`<b>${money(kidTot(list,k,1))}</b> of ${money(kidTot(lis
 function summary(){
   const hs=document.querySelectorAll("#heads span");
   ["Ophelia","Cooper"].forEach((k,i)=>{hs[i].innerHTML=loaded?totLine(gifts,k):""});
-  if(!loaded){$("sum").innerHTML="";return}
+  if(!loaded){$("prog").innerHTML="";$("prog").hidden=true;return}
+  $("prog").hidden=false;
+  const n=gifts.length||1,at=s=>gifts.filter(g=>g.status>=s).length;
   const all=gifts.reduce((a,g)=>a+(g.price||0),0),ord=gifts.reduce((a,g)=>a+(g.status>0?(g.price||0):0),0);
-  const toWrap=gifts.filter(g=>g.status===2).length,toOrder=gifts.filter(g=>g.status===0).length;
-  $("sum").innerHTML=`Ordered <b>${money(ord)}</b> of ${money(all)} · ${toOrder} to order · ${toWrap} to wrap`;
+  $("prog").innerHTML=`<div class="pr3">${[["Ordered",1],["Delivered",2],["Wrapped",3]].map(([l,s])=>`<div class="pst"><div class="l">${l}</div><div class="v">${at(s)}<small> of ${gifts.length}</small></div><div class="pbar"><i style="width:${at(s)/n*100}%"></i></div></div>`).join("")}</div>
+   <div class="pfoot"><span>Spent <b>${money(ord)}</b> of ${money(all)}</span><u>All totals</u></div>`;
 }
+function stats(){
+  const K=["Ophelia","Cooper"],sum=(L,f)=>L.reduce((a,g)=>a+f(g),0);
+  const all=sum(gifts,g=>g.price||0),ord=sum(gifts,g=>g.status>0?(g.price||0):0);
+  const cnt=(L,s)=>L.filter(g=>g.status>=s).length,mine=k=>gifts.filter(g=>g.for===k||g.for==="Both");
+  const secs=[...SECNAMES,...new Set(gifts.map(g=>g.section).filter(x=>!SECNAMES.includes(x)))].filter(n=>gifts.some(g=>g.section===n));
+  $("statsBody").innerHTML=`<div class="big"><div>Ordered<b>${money(ord)}</b></div><div>Everything<b>${money(all)}</b></div><div>Still to order<b>${money(all-ord)}</b></div></div>
+  <h3>By child</h3><table><tr><th></th><th>Gifts</th><th>Ordered</th><th>Delivered</th><th>Wrapped</th></tr>
+  ${K.map(k=>{const L=mine(k);return `<tr><td>${k}</td><td>${L.length}</td><td>${cnt(L,1)}</td><td>${cnt(L,2)}</td><td>${cnt(L,3)}</td></tr>`}).join("")}
+  <tr><td>Both</td><td>${gifts.filter(g=>g.for==="Both").length}</td><td colspan="3" style="text-align:right;color:var(--mute);font-size:12px">counted in each child</td></tr></table>
+  <table><tr><th>Spend</th><th>Ordered</th><th>Everything</th></tr>${K.map(k=>`<tr><td>${k}</td><td>${money(kidTot(gifts,k,1))}</td><td>${money(kidTot(gifts,k))}</td></tr>`).join("")}
+  <tr class="t"><td>Total</td><td>${money(ord)}</td><td>${money(all)}</td></tr></table>
+  <p style="margin:0;font-size:12px;color:var(--mute)">Gifts for both are split half and half.</p>
+  <h3>By section</h3><table><tr><th></th><th>Ophelia</th><th>Cooper</th><th>Total</th></tr>
+  ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(n)}<br><small style="color:var(--mute)">${L.length} gifts</small></td>${K.map(k=>`<td>${money(kidTot(L,k))}</td>`).join("")}<td><b>${money(sum(L,g=>g.price||0))}</b></td></tr>`}).join("")}</table>`;
+  $("stats").showModal();
+}
+$("prog").onclick=stats;
 
 const FILTERS=[["all","All"],["0","To order"],["1","On the way"],["2","To wrap"],["3","Wrapped"]];
 function filters(){
@@ -343,22 +376,17 @@ function card(g){
 }
 
 function rowsFor(sec,L){
-  const inSec=L.filter(g=>g.section===sec),all=gifts.filter(g=>g.section===sec);
-  const rows=[],used=new Set();
+  const inSec=L.filter(g=>g.section===sec);
   const order=g=>(g.main?0:1e7)+g.ord;
+  const rows=[],used=new Set(),solo={Ophelia:[],Cooper:[]};
   inSec.filter(g=>g.for==="Both").forEach(g=>{rows.push({both:g,k:order(g)});used.add(g.id)});
-  inSec.forEach(g=>{if(used.has(g.id))return;
+  inSec.forEach(g=>{if(used.has(g.id))return;used.add(g.id);
     const other=g.for==="Ophelia"?"Cooper":"Ophelia";
-    const mate=g.pair?all.find(x=>x.for===other&&x.pair===g.pair):null;
-    const r={k:order(g)};r[g.for]=g;used.add(g.id);
-    if(mate){if(inSec.includes(mate)){r[other]=mate;used.add(mate.id);r.k=Math.min(r.k,order(mate))}else r.hidden=true}
-    rows.push(r)});
-  rows.sort((a,b)=>a.k-b.k);
-  return rows;
-}
-function slot(sec,kid,r){
-  const other=kid==="Ophelia"?"Cooper":"Ophelia",mate=r[other];
-  return `<div class="slot" data-drop data-sec="${esc(sec)}" data-kid="${kid}"${mate?` data-mate="${esc(mate.id)}"`:""}></div>`;
+    const mate=g.pair&&inSec.find(x=>x.for===other&&x.pair===g.pair&&!used.has(x.id));
+    if(mate){used.add(mate.id);rows.push({[g.for]:g,[other]:mate,k:Math.min(order(g),order(mate))})}
+    else solo[g.for].push(g)});
+  rows.sort((a,b)=>a.k-b.k);solo.Ophelia.sort((a,b)=>order(a)-order(b));solo.Cooper.sort((a,b)=>order(a)-order(b));
+  return {rows,solo,n:inSec.length};
 }
 
 let selMode=false;const sel=new Set();
@@ -388,15 +416,15 @@ function render(){
   $("out").innerHTML=[...SECS,...extra].map(S=>{
     const all=gifts.filter(g=>g.section===S.name);
     if(S.name==="To sort"&&!all.length)return "";
-    const rows=rowsFor(S.name,L);
-    if(!rows.length&&filtering)return "";
+    const R=rowsFor(S.name,L),rows=R.rows;
+    if(!R.n&&filtering)return "";
     const closed=!filtering&&shut.has(S.name);
-    const n=filtering?rows.reduce((a,r)=>a+(r.both||r.Ophelia&&r.Cooper?(r.both?1:2):1),0):all.length;
+    const n=filtering?R.n:all.length;
     const body=rows.map(r=>r.both?`<div class="prow"><div class="span">${card(r.both)}</div></div>`:
-      `<div class="prow">${r.Ophelia?card(r.Ophelia):slot(S.name,"Ophelia",r)}${r.Cooper?card(r.Cooper):slot(S.name,"Cooper",r)}</div>`).join("");
+      `<div class="prow">${card(r.Ophelia)}${card(r.Cooper)}</div>`).join("")
+      +(R.solo.Ophelia.length||R.solo.Cooper.length?`<div class="prow">${["Ophelia","Cooper"].map(k=>`<div class="col">${R.solo[k].map(card).join("")}</div>`).join("")}</div>`:"");
     return `<section class="sec${closed?" shut":""}" data-sec="${esc(S.name)}"><button aria-expanded="${!closed}" data-toggle>${S.icon}<h2>${esc(S.name)}</h2><span class="n">${n} ${n===1?"gift":"gifts"}</span>${CHEV}</button>
-      <div class="body"><div class="stot">${["Ophelia","Cooper"].map(k=>`<span>${totLine(all,k)}</span>`).join("")}</div>
-      <div class="rows">${body||'<div class="empty">Nothing here yet.</div>'}<div class="prow">${["Ophelia","Cooper"].map(k=>`<div class="slot zone" data-drop data-sec="${esc(S.name)}" data-kid="${k}" data-zone></div>`).join("")}</div></div></div></section>`;
+      <div class="body"><div class="rows">${body||'<div class="empty">Nothing here yet.</div>'}<div class="prow">${["Ophelia","Cooper"].map(k=>`<div class="slot zone" data-drop data-sec="${esc(S.name)}" data-kid="${k}" data-zone></div>`).join("")}</div></div></div></section>`;
   }).join("")||'<div class="msg">'+(filtering?'Nothing matches. Tap Clear to see every gift.':'No gifts yet. Tap + to add one.')+'</div>';
 }
 
@@ -456,11 +484,18 @@ function endDrag(cancel){if(!drag)return;const d=drag;drag=null;clearTimeout(d.t
   if(d.on||d.armed&&d.touch){justDragged=true;setTimeout(()=>justDragged=false,350)}
   if(d.on&&d.over&&!cancel)drop(d.g,d.over)}
 document.addEventListener("pointerup",()=>endDrag(false));document.addEventListener("pointercancel",()=>endDrag(true));
-function okDrop(g,t){if(t.classList.contains("card")){const o=byId(t.dataset.id);return !!o&&o!==g&&o.for===g.for&&!o._busy}return g.for==="Both"?t.dataset.zone!==undefined:t.dataset.kid===g.for}
+function okDrop(g,t){if(t.classList.contains("card")){const o=byId(t.dataset.id);return !!o&&o!==g&&!o._busy&&(o.for===g.for||(g.for!=="Both"&&o.for!=="Both"))}return g.for==="Both"?t.dataset.zone!==undefined:t.dataset.kid===g.for}
 function newPair(){return "p"+String(gifts.reduce((m,g)=>{const n=parseInt(g.pair.replace(/\D/g,""),10);return isFinite(n)&&n>m?n:m},0)+1).padStart(2,"0")}
 function drop(g,t){
   if(t.classList.contains("card")){
     const o=byId(t.dataset.id);if(!o)return;
+    if(o.for!==g.for){ // dropped on the other child's gift: line them up as a pair
+      const key=o.pair||newPair(),ch=[];
+      const c={};if(g.section!==o.section)c.section=o.section;if(g.pair!==key)c.pair=key;if(Object.keys(c).length)ch.push([g,c]);
+      if(!o.pair)ch.push([o,{pair:key}]);
+      gifts.filter(x=>x!==g&&x.for===g.for&&x.pair===key).forEach(x=>ch.push([x,{pair:""}]));
+      if(ch.length)change(ch,g.item+" paired with "+o.item);return;
+    }
     const a={},b={};["section","pair","ord"].forEach(k=>{if(g[k]!==o[k]){a[k]=o[k];b[k]=g[k]}});
     change([[g,a],[o,b]],"Swapped "+g.item+" and "+o.item);return;
   }
