@@ -56,6 +56,7 @@ header .wrap{padding-top:14px;padding-bottom:12px}
 .stabs[hidden]{display:none}
 .stabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:2px;padding-bottom:10px}
 .stabs .wrap::-webkit-scrollbar{display:none}
+.stabs .wrap{padding-right:0;scroll-padding-inline:16px}.stabs .wrap::after{content:"";flex:none;width:10px}
 .stab{flex:none;border:0;background:#ffffff1a;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;min-height:38px;white-space:nowrap}
 .stab b{font-weight:600;opacity:.6;margin-left:5px}
 .stab[aria-selected=true]{background:#fff;color:var(--pine)}
@@ -369,7 +370,13 @@ function bulkBar(){
   $("bSecs").innerHTML=SECNAMES.filter(n=>n!=="To sort").map(n=>`<button data-bulk="${esc(n)}"${sel.size?"":" disabled"}>${esc(SHORT[n])}</button>`).join("");
 }
 
+function showTab(){const sc=$("stabs"),b=sc.querySelector(".stab[aria-selected=true]");if(!b||$("stabsBar").hidden)return;
+  const r=b.getBoundingClientRect(),c=sc.getBoundingClientRect(),pad=16;
+  if(r.left<c.left+pad)sc.scrollLeft-=c.left+pad-r.left;else if(r.right>c.right-pad)sc.scrollLeft+=r.right-(c.right-pad)}
 function render(){
+  draw();showTab();
+}
+function draw(){
   nav();bulkBar();header();
   if(!loaded){filters();$("stabsBar").hidden=true;return}
   const q=F.q.trim().toLowerCase(),filtering=F.todo!=="all"||!!q,kidView=view!=="Tracker";
@@ -404,7 +411,6 @@ function render(){
 function setView(v){view=v;store("giftsView",v);if(v==="Tracker"&&selMode){selMode=false;sel.clear()}render();scrollTo(0,0)}
 function setTab(t,dir){if(view==="Tracker"){ttab=t;store("giftsTTab",t)}else{tab=t;store("giftsTab",t)}render();
   const top=$("stabsBar").offsetTop;if(scrollY>top)scrollTo(0,top);
-  const b=document.querySelector(".stab[aria-selected=true]");b&&b.scrollIntoView({inline:"nearest",block:"nearest"});
   if(dir){const o=$("out");o.classList.remove("swl","swr");void o.offsetWidth;o.classList.add(dir>0?"swl":"swr")}}
 function openPanel(open){$("panel").hidden=!open;$("findBtn").setAttribute("aria-expanded",open);$("findBtn").classList.toggle("on",open);if(open)setTimeout(()=>$("q").focus(),0);filters()}
 
