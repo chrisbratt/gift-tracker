@@ -38,6 +38,15 @@ header .wrap{padding-top:14px;padding-bottom:12px}
 .pbar{display:flex;height:6px;border-radius:6px;background:#ffffff26;overflow:hidden;margin-top:8px}
 .pbar i{display:block;height:100%}
 .pbar .p3{background:var(--gold)}.pbar .p2{background:#7fd3a8}.pbar .p1{background:#ffffff80}
+.big{margin-top:10px;font-size:15px;opacity:.95}.big b{font-size:28px;font-weight:800;margin-right:4px}.big span{display:block;font-size:14px;opacity:.75;margin-top:2px}
+.hps{display:grid;gap:7px;margin-top:12px}
+.hl{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.hl span:last-child{text-align:right;font-weight:700}
+.hb{height:8px;border-radius:8px;background:#ffffff26;overflow:hidden}.hb i{display:block;height:100%;border-radius:8px}
+.hb .p1{background:#fff}.hb .p2{background:#7fd3a8}.hb .p3{background:var(--gold)}
+a.kg{display:block;color:inherit;text-decoration:none;margin-bottom:16px;cursor:pointer}
+a.kg .gh{margin-bottom:6px}a.kg .gh span:first-child::after{content:" ›";color:var(--mute)}
+a.kg .group{margin:0}
 
 /* search panel */
 .panel{display:grid;gap:10px;margin-top:12px}
@@ -318,6 +327,10 @@ function header(){
   const L=view==="Overview"?gifts:mineOf(view),n=L.length||1;
   const ord=view==="Overview"?sumP(gifts,1):kidTot(gifts,view,1),all=view==="Overview"?sumP(gifts):kidTot(gifts,view);
   const a1=at(L,1),a2=at(L,2),a3=at(L,3);
+  if(view==="Overview"){
+    const hp=(l,v,c)=>`<div class="hl"><span>${l}</span><div class="hb"><i class="${c}" style="width:${v/n*100}%"></i></div><span>${v}/${L.length}</span></div>`;
+    $("sum").innerHTML=`<div class="big"><b>${money(ord)}</b> ordered of ${money(all)}<span>${money(all-ord)} still to order</span></div>
+     <div class="hps">${hp("Ordered",a1,"p1")}${hp("Delivered",a2,"p2")}${hp("Wrapped",a3,"p3")}</div>`;return}
   $("sum").innerHTML=`<div class="sumtxt"><span><b>${money(ord)}</b> of ${money(all)} ordered</span><span>${a1} ordered · ${a2} delivered · ${a3} wrapped of ${L.length}</span></div>
    <div class="pbar" aria-hidden="true"><i class="p3" style="width:${a3/n*100}%"></i><i class="p2" style="width:${(a2-a3)/n*100}%"></i><i class="p1" style="width:${(a1-a2)/n*100}%"></i></div>`;
 }
@@ -349,9 +362,7 @@ function tracker(){
   const secs=[...SECNAMES.slice(0,4),...new Set(gifts.map(g=>g.section).filter(x=>!SECNAMES.includes(x))),"To sort"].filter(n=>gifts.some(g=>g.section===n));
   const pl=(L,l,s)=>`<div class="pl${s===3?" w":""}"><span>${l}</span><div class="bar"><i style="width:${L.length?at(L,s)/L.length*100:0}%"></i></div><span>${at(L,s)}/${L.length}</span></div>`;
   const prog=L=>`<div class="prog">${pl(L,"Ordered",1)}${pl(L,"Delivered",2)}${pl(L,"Wrapped",3)}</div>`;
-  return `<div class="tiles"><div>Ordered<b>${money(ord)}</b></div><div>Everything<b>${money(all)}</b></div><div>Still to order<b>${money(all-ord)}</b></div></div>
-  <div class="gh"><span>Everyone</span><span>${gifts.length} gifts</span></div><div class="group">${prog(gifts)}</div>
-  ${KIDS.map(k=>{const L=mineOf(k);return `<div class="gh"><span style="color:${KCOL[k]}">${k}</span><span>${money(kidTot(gifts,k,1))} of ${money(kidTot(gifts,k))}</span></div><div class="group">${prog(L)}</div>`}).join("")}
+  return `${KIDS.map(k=>{const L=mineOf(k);return `<a class="kg" href="#" data-view="${k}"><div class="gh"><span style="color:${KCOL[k]}">${k}</span><span>${money(kidTot(gifts,k,1))} of ${money(kidTot(gifts,k))}</span></div><div class="group">${prog(L)}</div></a>`}).join("")}
   <div class="gh"><span>Spend by section</span><span>shared gifts split in half</span></div>
   <div class="group tbl"><table><tr><th></th>${KIDS.map(k=>`<th>${k}</th>`).join("")}<th>Total</th></tr>
   ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(n)}<br><small>${L.length} gifts</small></td>${KIDS.map(k=>`<td>${money(kidTot(L,k))}</td>`).join("")}<td><b>${money(sumP(L))}</b></td></tr>`}).join("")}
@@ -432,7 +443,7 @@ document.addEventListener("click",e=>{
   if(x.closest("#refresh")){load(true);return}
   if(x.closest("#retry")){$("out").innerHTML="";setStatus("Connecting…");load(true);return}
   const t=x.closest("[data-todo]");if(t){F.todo=t.dataset.todo;render();return}
-  const vw=x.closest("[data-view]");if(vw){if(vw.dataset.view!==view)setView(vw.dataset.view);return}
+  const vw=x.closest("[data-view]");if(vw){e.preventDefault();if(vw.dataset.view!==view)setView(vw.dataset.view);return}
   const tb=x.closest("[data-tab]");if(tb){const i=tabNames.indexOf(tb.dataset.tab),j=tabNames.indexOf(cur());if(i!==j)setTab(tb.dataset.tab,i>j?1:-1);return}
   const rw=x.closest(".row");if(!rw||!mcp)return;const g=byId(rw.dataset.id);if(!g||g._busy)return;
   if(selMode){sel.has(g.id)?sel.delete(g.id):sel.add(g.id);render();return}
