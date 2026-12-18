@@ -13,7 +13,7 @@
    COLOUR and TYPE: pine night ground, berry red, gold and snow white; Mountains of Christmas title, Fredoka headings, Nunito body.
    LAYOUT: one compact sticky bar (title, find, add, the two names with totals), a one-line total, then collapsible sections of matched rows. */
 :root{color-scheme:dark;--night:#0a2a1f;--pine:#0f4a35;--pine2:#14603f;--berry:#c8102e;--gold:#e5b53a;--snow:#fffdf7;
---ink:#1d2a23;--mute:#66756c;--line:#e6dfcf;--soft:#efe9da;--oph:#c2306e;--coo:#2b6cb0;--w:min(980px,100% - 24px)}
+--ink:#1d2a23;--mute:#66756c;--line:#e6dfcf;--soft:#efe9da;--oph:#c2306e;--coo:#2b6cb0;--w:min(700px,100% - 24px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;color:var(--snow);font:16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(circle at 15% 0,#174d38 0,transparent 50%),var(--night);min-height:100vh}
@@ -88,6 +88,33 @@ main{width:var(--w);margin:auto;padding:6px 0 110px}
 .tabbed .sec>.sh{display:none}
 .tabs{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;display:flex;gap:2px;padding:4px;border-radius:999px;background:#0a2a1ff0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff2a;box-shadow:0 8px 28px #000a;max-width:calc(100% - 16px)}
 .tabs[hidden],.selmode .tabs{display:none}
+.tab .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px Fredoka,sans-serif;color:#fff}
+.stabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:6px;padding-bottom:2px}
+.stabs::-webkit-scrollbar{display:none}
+.stabs[hidden]{display:none}
+.stab{flex:none;border:1px solid #ffffff2e;background:none;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;min-height:36px;white-space:nowrap}
+.stab b{font-weight:800;opacity:.6;margin-left:5px}
+.stab[aria-selected=true]{background:var(--snow);color:var(--ink);border-color:var(--snow)}
+.stab.over{background:var(--gold);border-color:var(--gold);color:#2a1d00}
+.list{display:grid;gap:6px}
+.kline{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:13.5px;opacity:.9;margin:2px 0 8px}.kline b{color:var(--gold)}
+.kid-o{--k:var(--oph)}.kid-c{--k:var(--coo)}
+.who{font-size:11px;font-weight:800;color:#fff;background:var(--k);border-radius:999px;padding:0 7px}
+.hint2{display:block;width:100%;margin:10px 0;border:1px dashed #ffffff55;background:none;border-radius:12px;padding:10px;font-weight:700;font-size:14px}
+.trk h2{font:600 19px Fredoka,sans-serif;margin:18px 0 8px}
+.trk .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.trk .tiles div{background:#ffffff12;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;opacity:.95}
+.trk .tiles b{display:block;font:800 18px Nunito,sans-serif;color:var(--gold)}
+.trk .kb{border-left:4px solid var(--k);padding:2px 0 2px 12px;margin:10px 0 14px}
+.trk .kb h3{font:600 18px Fredoka,sans-serif;display:flex;justify-content:space-between;gap:8px}.trk .kb h3 span{font:700 14px Nunito,sans-serif}.trk .kb h3 b{color:var(--gold)}
+.trk .kb .pr3{margin-top:8px}
+.trk table{width:100%;border-collapse:collapse;font-size:14px}
+.trk th,.trk td{padding:7px 4px;border-bottom:1px solid #ffffff1f;text-align:right;white-space:nowrap}
+.trk th:first-child,.trk td:first-child{text-align:left;white-space:normal}
+.trk th{font-size:12px;opacity:.7;font-weight:800}
+.trk tr.t td{font-weight:800;border-bottom:0}
+.li{display:flex;gap:8px;align-items:baseline;padding:8px 2px;border-bottom:1px solid #ffffff1f;cursor:pointer;font-size:14px}
+.li span:first-child{flex:1;font-weight:700}.li small{opacity:.7}
 .tab{border:0;background:none;border-radius:999px;padding:5px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:800;white-space:nowrap;opacity:.75}
 .tab svg{width:22px;height:22px}
 .tab[aria-selected=true]{background:#ffffff22;opacity:1}
@@ -152,7 +179,7 @@ label.inl input{width:20px;height:20px;accent-color:#c99a1f}
 .acts button{border-radius:10px;padding:0 16px;min-height:44px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .acts .pri{background:var(--pine);border-color:var(--pine);color:#fff}
 .acts .del{margin-right:auto;color:var(--berry);border-color:transparent;background:none}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--snow);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:60;max-width:92vw;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 8px 24px #0007}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--snow);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:60;max-width:92vw;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 8px 24px #0007}
 .toast.on{opacity:1}
 @media(max-width:640px){
  .tb h1{font-size:24px}
@@ -181,11 +208,10 @@ label.inl input{width:20px;height:20px;accent-color:#c99a1f}
       <div class="prow2"><button class="chip" id="selBtn">Move several</button><span class="grow"></span><span id="status">Connecting…</span><a href="https://docs.google.com/spreadsheets/d/1u-G9QalIM6Msuf-kxdnS-o_9GFKla6I4Hbs41YgQDAo/edit" target="_blank" rel="noopener">Open sheet</a></div>
     </div>
     <div class="active" id="active" hidden><span id="activeText"></span><button id="clearBtn">Clear</button></div>
-    <div class="heads" id="heads"><div class="o"><strong>Ophelia</strong><span></span></div><div class="c"><strong>Cooper</strong><span></span></div></div>
+    <div class="stabs" id="stabs" role="tablist" aria-label="Sections"></div>
   </div>
 </div>
 <main>
-  <button class="prog" id="prog" aria-label="Progress. Tap to see all totals"></button>
   <div id="out"></div>
 </main>
 
@@ -217,8 +243,7 @@ label.inl input{width:20px;height:20px;accent-color:#c99a1f}
     <div class="acts"><button value="no">Keep it</button><button value="yes" class="pri" style="background:var(--berry);border-color:var(--berry)">Delete</button></div>
   </form>
 </dialog>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden></nav>
-<dialog id="stats"><form class="f st" method="dialog"><h2>All totals</h2><div id="statsBody"></div><div class="acts"><button class="pri">Done</button></div></form></dialog>
+<nav class="tabs" id="tabs" aria-label="Views"></nav>
 <div class="bulk" id="bulk" hidden><div class="bin"><span id="bCount">0 selected</span><span id="bSecs" class="bsecs"></span><button id="bCancel" class="bx">Done</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -246,6 +271,9 @@ const parsePrice=s=>{const n=parseFloat(String(s??"").replace(/[^0-9.\-]/g,""));
 let mcp=null,gifts=[],loaded=false,F={todo:"all",q:""};
 const SHORT={"To sort":"To sort","Christmas Eve Box":"Eve box","Stocking":"Stocking","From Santa":"Santa","From Mummy & Daddy":"Mum & Dad"};
 let tab="From Santa";try{tab=localStorage.getItem("giftsTab")||tab}catch(e){}
+const KIDS=["Cooper","Ophelia"],VIEWS=[...KIDS,"Tracker"],KC={Cooper:"kid-c",Ophelia:"kid-o"};
+let view="Cooper";try{view=localStorage.getItem("giftsView")||view}catch(e){}if(!VIEWS.includes(view))view="Cooper";
+const setView=v=>{view=v;try{localStorage.setItem("giftsView",v)}catch(e){}if(selMode&&v==="Tracker"){selMode=false;sel.clear()}render();scrollTo(0,0)};
 const setTab=(t,dir)=>{tab=t;try{localStorage.setItem("giftsTab",t)}catch(e){}render();scrollTo(0,0);
   if(dir){const o=$("out");o.classList.remove("swl","swr");void o.offsetWidth;o.classList.add(dir>0?"swl":"swr")}};
 
@@ -331,38 +359,32 @@ async function change(list,msg){
 
 const kidTot=(list,k,ord)=>list.reduce((a,g)=>a+((ord&&g.status<1)?0:g.for===k?(g.price||0):g.for==="Both"?(g.price||0)/2:0),0);
 const totLine=(list,k)=>`<b>${money(kidTot(list,k,1))}</b> of ${money(kidTot(list,k))}`;
-function summary(){
-  const hs=document.querySelectorAll("#heads span");
-  ["Ophelia","Cooper"].forEach((k,i)=>{hs[i].innerHTML=loaded?totLine(gifts,k):""});
-  if(!loaded){$("prog").innerHTML="";$("prog").hidden=true;return}
-  $("prog").hidden=false;
-  const n=gifts.length||1,at=s=>gifts.filter(g=>g.status>=s).length;
-  const all=gifts.reduce((a,g)=>a+(g.price||0),0),ord=gifts.reduce((a,g)=>a+(g.status>0?(g.price||0):0),0);
-  $("prog").innerHTML=`<div class="pr3">${[["Ordered",1],["Delivered",2],["Wrapped",3]].map(([l,s])=>`<div class="pst"><div class="l">${l}</div><div class="v">${at(s)}<small> of ${gifts.length}</small></div><div class="pbar"><i style="width:${at(s)/n*100}%"></i></div></div>`).join("")}</div>
-   <div class="pfoot"><span>Spent <b>${money(ord)}</b> of ${money(all)}</span><u>All totals</u></div>`;
-}
-function stats(){
-  const K=["Ophelia","Cooper"],sum=(L,f)=>L.reduce((a,g)=>a+f(g),0);
+const order=g=>(g.main?0:1e7)+g.ord;
+const bars=L=>{const n=L.length||1,at=s=>L.filter(g=>g.status>=s).length;
+  return `<div class="pr3">${[["Ordered",1],["Delivered",2],["Wrapped",3]].map(([l,s])=>`<div class="pst"><div class="l">${l}</div><div class="v">${at(s)}<small> of ${L.length}</small></div><div class="pbar"><i style="width:${at(s)/n*100}%"></i></div></div>`).join("")}</div>`};
+function tracker(){
+  const sum=(L,f)=>L.reduce((a,g)=>a+f(g),0);
   const all=sum(gifts,g=>g.price||0),ord=sum(gifts,g=>g.status>0?(g.price||0):0);
-  const cnt=(L,s)=>L.filter(g=>g.status>=s).length,mine=k=>gifts.filter(g=>g.for===k||g.for==="Both");
-  const secs=[...SECNAMES,...new Set(gifts.map(g=>g.section).filter(x=>!SECNAMES.includes(x)))].filter(n=>gifts.some(g=>g.section===n));
-  $("statsBody").innerHTML=`<div class="big"><div>Ordered<b>${money(ord)}</b></div><div>Everything<b>${money(all)}</b></div><div>Still to order<b>${money(all-ord)}</b></div></div>
-  <h3>By child</h3><table><tr><th></th><th>Gifts</th><th>Ordered</th><th>Delivered</th><th>Wrapped</th></tr>
-  ${K.map(k=>{const L=mine(k);return `<tr><td>${k}</td><td>${L.length}</td><td>${cnt(L,1)}</td><td>${cnt(L,2)}</td><td>${cnt(L,3)}</td></tr>`}).join("")}
-  <tr><td>Both</td><td>${gifts.filter(g=>g.for==="Both").length}</td><td colspan="3" style="text-align:right;color:var(--mute);font-size:12px">counted in each child</td></tr></table>
-  <table><tr><th>Spend</th><th>Ordered</th><th>Everything</th></tr>${K.map(k=>`<tr><td>${k}</td><td>${money(kidTot(gifts,k,1))}</td><td>${money(kidTot(gifts,k))}</td></tr>`).join("")}
-  <tr class="t"><td>Total</td><td>${money(ord)}</td><td>${money(all)}</td></tr></table>
-  <p style="margin:0;font-size:12px;color:var(--mute)">Gifts for both are split half and half.</p>
-  <h3>By section</h3><table><tr><th></th><th>Ophelia</th><th>Cooper</th><th>Total</th></tr>
-  ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(n)}<br><small style="color:var(--mute)">${L.length} gifts</small></td>${K.map(k=>`<td>${money(kidTot(L,k))}</td>`).join("")}<td><b>${money(sum(L,g=>g.price||0))}</b></td></tr>`}).join("")}</table>`;
-  $("stats").showModal();
+  const mine=k=>gifts.filter(g=>g.for===k||g.for==="Both");
+  const secs=[...SECNAMES.slice(1),...new Set(gifts.map(g=>g.section).filter(x=>!SECNAMES.includes(x))),"To sort"].filter(n=>gifts.some(g=>g.section===n));
+  const li=g=>`<div class="li" data-li="${esc(g.id)}"><span>${g.main?"★ ":""}${esc(g.item)}</span><small>${esc(g.for)}</small><small>${esc(SHORT[g.section]||g.section)}</small><b>${g.price!=null?money(g.price):""}</b></div>`;
+  const todo=gifts.filter(g=>g.status===0).sort((a,b)=>a.section.localeCompare(b.section)),way=gifts.filter(g=>g.status===1);
+  return `<div class="trk">${bars(gifts)}
+  <div class="tiles"><div>Ordered<b>${money(ord)}</b></div><div>Everything<b>${money(all)}</b></div><div>Still to order<b>${money(all-ord)}</b></div></div>
+  <h2>By child</h2>${KIDS.map(k=>{const L=mine(k);return `<div class="kb ${KC[k]}"><h3>${k}<span><b>${money(kidTot(gifts,k,1))}</b> of ${money(kidTot(gifts,k))}</span></h3>${bars(L)}</div>`}).join("")}
+  <p style="margin:0;font-size:12px;opacity:.7">Gifts for both count for each child, with the price split half and half.</p>
+  <h2>By section</h2><table><tr><th></th>${KIDS.map(k=>`<th>${k}</th>`).join("")}<th>Total</th></tr>
+  ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(n)}<br><small style="opacity:.7">${L.length} gifts</small></td>${KIDS.map(k=>`<td>${money(kidTot(L,k))}</td>`).join("")}<td><b>${money(sum(L,g=>g.price||0))}</b></td></tr>`}).join("")}
+  <tr class="t"><td>Total</td>${KIDS.map(k=>`<td>${money(kidTot(gifts,k))}</td>`).join("")}<td>${money(all)}</td></tr></table>
+  <h2>Still to order · ${todo.length}</h2>${todo.map(li).join("")||'<p style="opacity:.7;margin:0">Everything is ordered.</p>'}
+  <h2>On the way · ${way.length}</h2>${way.map(li).join("")||'<p style="opacity:.7;margin:0">Nothing waiting for delivery.</p>'}</div>`;
 }
-$("prog").onclick=stats;
 
 const FILTERS=[["all","All"],["0","To order"],["1","On the way"],["2","To wrap"],["3","Wrapped"]];
+let scope=[];
 function filters(){
-  const c=s=>gifts.filter(g=>g.status===s).length;
-  $("todo").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-todo="${k}" aria-pressed="${F.todo===k}">${l}<b>${k==="all"?gifts.length:c(+k)}</b></button>`).join("");
+  const c=s=>scope.filter(g=>g.status===s).length;
+  $("todo").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-todo="${k}" aria-pressed="${F.todo===k}">${l}<b>${k==="all"?scope.length:c(+k)}</b></button>`).join("");
   const on=F.todo!=="all"||F.q.trim();
   $("dot").hidden=!on;
   const panelOpen=!$("panel").hidden;
@@ -373,27 +395,13 @@ function filters(){
 
 function hi(s){const q=F.q.trim();const e=esc(s);if(!q)return e;
   const re=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");return e.replace(re,m=>`<mark>${m}</mark>`)}
-function card(g){
-  const bits=[];if(g.price!=null)bits.push(`<b>${money(g.price)}</b>`);if(g.shop)bits.push(hi(g.shop));if(g.for==="Both")bits.push('<span class="both">For both</span>');
+function card(g,showKid){
+  const bits=[];if(showKid&&g.for!=="Both")bits.push(`<span class="who ${KC[g.for]}">${g.for}</span>`);if(g.price!=null)bits.push(`<b>${money(g.price)}</b>`);if(g.shop)bits.push(hi(g.shop));if(g.for==="Both")bits.push('<span class="both">For both</span>');
   return `<article class="card st${g.status}${g.status===3?" wrapped":""}${g.main?" main":""}${sel.has(g.id)?" sel":""}${g._busy?" busy":""}" data-id="${esc(g.id)}">
    <h3>${g.main?'<span class="star" title="Main gift">★</span>':""}${hi(g.item)}</h3>
    ${bits.length?`<div class="sub">${bits.join("<span>·</span>")}</div>`:""}
    ${g.notes?`<div class="notes">${hi(g.notes)}</div>`:""}
    <div class="steps" role="group" aria-label="Status">${STEPS.map((st,i)=>i===0?"":`<button class="step${i<=g.status?" done":""}" data-step="${i}" aria-pressed="${i<=g.status}" aria-label="${st}${i===g.status?" (tap to undo)":""}">${ICONS[i]}<span>${st}</span></button>`).join("")}</div></article>`;
-}
-
-function rowsFor(sec,L){
-  const inSec=L.filter(g=>g.section===sec);
-  const order=g=>(g.main?0:1e7)+g.ord;
-  const rows=[],used=new Set(),solo={Ophelia:[],Cooper:[]};
-  inSec.filter(g=>g.for==="Both").forEach(g=>{rows.push({both:g,k:order(g)});used.add(g.id)});
-  inSec.forEach(g=>{if(used.has(g.id))return;used.add(g.id);
-    const other=g.for==="Ophelia"?"Cooper":"Ophelia";
-    const mate=g.pair&&inSec.find(x=>x.for===other&&x.pair===g.pair&&!used.has(x.id));
-    if(mate){used.add(mate.id);rows.push({[g.for]:g,[other]:mate,k:Math.min(order(g),order(mate))})}
-    else solo[g.for].push(g)});
-  rows.sort((a,b)=>a.k-b.k);solo.Ophelia.sort((a,b)=>order(a)-order(b));solo.Cooper.sort((a,b)=>order(a)-order(b));
-  return {rows,solo,n:inSec.length};
 }
 
 let selMode=false;const sel=new Set();
@@ -405,7 +413,7 @@ function bulkBar(){
   $("bCount").textContent=sel.size?sel.size+" selected · move to":"Tap gifts to select them";
   $("bSecs").innerHTML=SECNAMES.filter(n=>n!=="To sort").map(n=>`<button data-bulk="${esc(n)}"${sel.size?"":" disabled"}>${esc(n)}</button>`).join("");
 }
-$("selBtn").onclick=()=>{if(!mcp||!loaded)return;selMode=true;sel.clear();openPanel(false);render()};
+$("selBtn").onclick=()=>{if(!mcp||!loaded)return;if(view==="Tracker")setView("Cooper");selMode=true;sel.clear();openPanel(false);render()};
 $("bCancel").onclick=()=>{selMode=false;sel.clear();render()};
 $("bSecs").addEventListener("click",e=>{const b=e.target.closest("[data-bulk]");if(!b||!sel.size)return;const sec=b.dataset.bulk;
   const list=[...sel].map(byId).filter(g=>g&&g.section!==sec).map(g=>[g,{section:sec}]);const n=sel.size;
@@ -415,32 +423,38 @@ $("bSecs").addEventListener("click",e=>{const b=e.target.closest("[data-bulk]");
 let shown=0,tabNames=[];
 /* swipe left/right to change section */
 let sw=null;
-document.addEventListener("touchstart",e=>{if(e.touches.length!==1||e.target.closest(".bar,.tabs,dialog,.bulk")||document.body.classList.contains("filtering"))return;sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener("touchstart",e=>{if(e.touches.length!==1||view==="Tracker"||e.target.closest(".bar,.tabs,dialog,.bulk")||document.body.classList.contains("filtering"))return;sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
 document.addEventListener("touchend",e=>{if(!sw)return;const s0=sw;sw=null;if(drag||selMode)return;const t=e.changedTouches[0],dx=t.clientX-s0.x,dy=t.clientY-s0.y;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-s0.t<700){const i=tabNames.indexOf(tab)+(dx<0?1:-1);if(i>=0&&i<tabNames.length)setTab(tabNames[i],dx<0?1:-1)}},{passive:true});
+function navBar(){
+  $("tabs").innerHTML=VIEWS.map(v=>`<button class="tab" aria-current="${v===view?"page":"false"}" aria-selected="${v===view}" data-view="${v}">${v==="Tracker"?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>':`<span class="av" style="background:var(--${v==="Cooper"?"coo":"oph"})">${v[0]}</span>`}<span>${v}</span></button>`).join("");
+}
 function render(){
-  bulkBar();summary();
-  if(!loaded){filters();return}
-  const q=F.q.trim().toLowerCase(),filtering=F.todo!=="all"||!!q;
-  const L=gifts.filter(g=>(F.todo==="all"||g.status===+F.todo)&&(!q||(g.item+" "+g.shop+" "+g.notes+" "+g.for).toLowerCase().includes(q)));
+  bulkBar();navBar();document.querySelector(".tb h1").textContent=view==="Tracker"?"Gift tracker":view+"'s gifts";
+  if(!loaded){filters();$("stabs").hidden=true;return}
+  const q=F.q.trim().toLowerCase(),filtering=F.todo!=="all"||!!q,kidView=view!=="Tracker";
+  const match=g=>(F.todo==="all"||g.status===+F.todo)&&(!q||(g.item+" "+g.shop+" "+g.notes+" "+g.for).toLowerCase().includes(q));
+  const mine=kidView?gifts.filter(g=>g.for===view||g.for==="Both"):gifts;
+  const L=mine.filter(match);scope=mine;
   shown=L.length;filters();document.body.classList.toggle("filtering",filtering);
-  const extra=[...new Set(gifts.map(g=>g.section).filter(s=>!SECNAMES.includes(s)))].map(n=>({name:n,icon:SECS[0].icon}));
-  const list=[...SECS.slice(1),...extra,...SECS.slice(0,1)].filter(S=>S.name!=="To sort"||gifts.some(g=>g.section==="To sort"));
-  if(!list.some(S=>S.name===tab))tab=list.find(S=>S.name==="From Santa")?"From Santa":list[0].name;
-  tabNames=list.map(S=>S.name);
-  $("tabs").hidden=filtering;document.body.classList.toggle("tabbed",!filtering);
-  $("tabs").innerHTML=list.map(S=>`<button class="tab" role="tab" aria-selected="${S.name===tab}" data-tab="${esc(S.name)}" data-drop data-sec="${esc(S.name)}" data-zone>${S.icon.replace('class="ic"','')}<span>${esc(SHORT[S.name]||S.name)}</span></button>`).join("");
-  $("out").innerHTML=list.filter(S=>filtering||S.name===tab).map(S=>{
-    const all=gifts.filter(g=>g.section===S.name);
-    const R=rowsFor(S.name,L),rows=R.rows;
-    if(!R.n&&filtering)return "";
-    const n=filtering?R.n:all.length;
-    const body=rows.map(r=>r.both?`<div class="prow"><div class="span">${card(r.both)}</div></div>`:
-      `<div class="prow">${card(r.Ophelia)}${card(r.Cooper)}</div>`).join("")
-      +(R.solo.Ophelia.length||R.solo.Cooper.length?`<div class="prow">${["Ophelia","Cooper"].map(k=>`<div class="col">${R.solo[k].map(card).join("")}</div>`).join("")}</div>`:"");
-    return `<section class="sec" data-sec="${esc(S.name)}"><div class="sh">${S.icon}<h2>${esc(S.name)}</h2><span class="n">${n} ${n===1?"gift":"gifts"}</span></div>
-      <div class="body"><div class="rows">${body||'<div class="empty">Nothing here yet.</div>'}<div class="prow">${["Ophelia","Cooper"].map(k=>`<div class="slot zone" data-drop data-sec="${esc(S.name)}" data-kid="${k}" data-zone></div>`).join("")}</div></div></div></section>`;
-  }).join("")||'<div class="msg">'+(filtering?'Nothing matches. Tap Clear to see every gift.':'No gifts yet. Tap + to add one.')+'</div>';
+  const extra=[...new Set(gifts.map(g=>g.section).filter(s=>!SECNAMES.includes(s)))].map(n=>({name:n}));
+  const secs=[...SECS.slice(1),...extra,SECS[0]].filter(S=>S.name!=="To sort"||mine.some(g=>g.section==="To sort"));
+  if(!secs.some(S=>S.name===tab))tab="From Santa";
+  tabNames=secs.map(S=>S.name);
+  const showTabs=kidView&&!filtering;
+  $("stabs").hidden=!showTabs;
+  if(showTabs)$("stabs").innerHTML=secs.map(S=>`<button class="stab" role="tab" aria-selected="${S.name===tab}" data-tab="${esc(S.name)}" data-drop data-sec="${esc(S.name)}">${esc(SHORT[S.name]||S.name)}<b>${mine.filter(g=>g.section===S.name).length}</b></button>`).join("");
+  if(!kidView&&!filtering){$("out").innerHTML=tracker();return}
+  if(filtering){
+    let h=secs.map(S=>{const l=L.filter(g=>g.section===S.name).sort((a,b)=>order(a)-order(b));if(!l.length)return "";
+      return `<section class="sec"><div class="sh">${S.icon||SECS[0].icon}<h2>${esc(S.name)}</h2><span class="n">${l.length}</span></div><div class="list">${l.map(g=>card(g,!kidView)).join("")}</div></section>`}).join("");
+    if(kidView){const o=KIDS.find(k=>k!==view),m=gifts.filter(g=>g.for===o&&match(g)).length;if(!h)h='<div class="msg">Nothing matches for '+view+'.</div>';if(m)h+=`<button class="hint2" data-view="${o}">${m} more ${m===1?"match":"matches"} for ${o} ›</button>`}
+    $("out").innerHTML=h||'<div class="msg">Nothing matches. Tap Clear to see every gift.</div>';return;
+  }
+  const l=L.filter(g=>g.section===tab).sort((a,b)=>order(a)-order(b));
+  const n=mine.length,at=s=>mine.filter(g=>g.status>=s).length;
+  $("out").innerHTML=`<div class="kline"><span><b>${money(kidTot(gifts,view,1))}</b> of ${money(kidTot(gifts,view))} ordered</span><span>${at(1)}/${n} ordered · ${at(3)}/${n} wrapped</span></div>
+    <div class="list">${l.map(g=>card(g)).join("")||'<div class="empty">Nothing in '+esc(tab)+' yet. Tap + to add a gift here.</div>'}</div>`;
 }
 
 function openPanel(open){
@@ -458,6 +472,8 @@ let justDragged=false;
 document.addEventListener("click",e=>{
   if(justDragged){justDragged=false;return}
   const t=e.target.closest("[data-todo]");if(t){F.todo=t.dataset.todo;render();return}
+  const vw=e.target.closest("[data-view]");if(vw){if(vw.dataset.view!==view)setView(vw.dataset.view);return}
+  const lr=e.target.closest("[data-li]");if(lr){const g=byId(lr.dataset.li);if(g)openForm(g);return}
   const tb=e.target.closest("[data-tab]");if(tb){const i=tabNames.indexOf(tb.dataset.tab),j=tabNames.indexOf(tab);if(i!==j)setTab(tb.dataset.tab,i>j?1:-1);return}
   const cd=e.target.closest(".card");if(!cd||!mcp)return;const g=byId(cd.dataset.id);if(!g||g._busy)return;
   if(selMode){sel.has(g.id)?sel.delete(g.id):sel.add(g.id);render();return}
@@ -498,35 +514,16 @@ function endDrag(cancel){if(!drag)return;const d=drag;drag=null;clearTimeout(d.t
   if(d.on||d.armed&&d.touch){justDragged=true;setTimeout(()=>justDragged=false,350)}
   if(d.on&&d.over&&!cancel)drop(d.g,d.over)}
 document.addEventListener("pointerup",()=>endDrag(false));document.addEventListener("pointercancel",()=>endDrag(true));
-function okDrop(g,t){if(t.classList.contains("card")){const o=byId(t.dataset.id);return !!o&&o!==g&&!o._busy&&(o.for===g.for||(g.for!=="Both"&&o.for!=="Both"))}return t.dataset.tab!==undefined||(g.for==="Both"?t.dataset.zone!==undefined:t.dataset.kid===g.for)}
+function okDrop(g,t){if(t.classList.contains("card")){const o=byId(t.dataset.id);return !!o&&o!==g&&!o._busy}return t.dataset.tab!==undefined}
 function newPair(){return "p"+String(gifts.reduce((m,g)=>{const n=parseInt(g.pair.replace(/\D/g,""),10);return isFinite(n)&&n>m?n:m},0)+1).padStart(2,"0")}
 function drop(g,t){
-  if(t.classList.contains("card")){
+  if(t.classList.contains("card")){ // swap places with the gift it was dropped on
     const o=byId(t.dataset.id);if(!o)return;
-    if(o.for!==g.for){ // dropped on the other child's gift: line them up as a pair
-      const key=o.pair||newPair(),ch=[];
-      const c={};if(g.section!==o.section)c.section=o.section;if(g.pair!==key)c.pair=key;if(Object.keys(c).length)ch.push([g,c]);
-      if(!o.pair)ch.push([o,{pair:key}]);
-      gifts.filter(x=>x!==g&&x.for===g.for&&x.pair===key).forEach(x=>ch.push([x,{pair:""}]));
-      if(ch.length)change(ch,g.item+" paired with "+o.item);return;
-    }
-    const a={},b={};["section","pair","ord"].forEach(k=>{if(g[k]!==o[k]){a[k]=o[k];b[k]=g[k]}});
-    change([[g,a],[o,b]],"Swapped "+g.item+" and "+o.item);return;
+    const a={},b={};["section","ord"].forEach(k=>{if(g[k]!==o[k]){a[k]=o[k];b[k]=g[k]}});
+    if(Object.keys(a).length)change([[g,a],[o,b]],"Swapped "+g.item+" and "+o.item);return;
   }
-  const sec=t.dataset.sec,mate=t.dataset.mate&&byId(t.dataset.mate);
-  if(mate){
-    const key=mate.pair||newPair(),ch=[];
-    const c={};if(g.section!==sec)c.section=sec;if(g.pair!==key)c.pair=key;if(Object.keys(c).length)ch.push([g,c]);
-    if(!mate.pair)ch.push([mate,{pair:key}]);
-    gifts.filter(x=>x!==g&&x.for===g.for&&x.pair===key).forEach(x=>ch.push([x,{pair:""}]));
-    if(ch.length)change(ch,g.item+" matched with "+mate.item);
-    return;
-  }
-  const c={};if(g.section!==sec)c.section=sec;
-  const m=g.pair&&gifts.find(x=>x!==g&&x.pair===g.pair);
-  if(m&&m.section===g.section&&g.section!==sec){change([[g,c],[m,{section:sec}]],g.item+" and "+m.item+" moved to "+sec);return}
-  if(g.pair&&g.section===sec)c.pair="";
-  if(Object.keys(c).length)change([[g,c]],"section" in c?g.item+" moved to "+sec:g.item+" unmatched");
+  const sec=t.dataset.sec;if(g.section===sec)return;
+  change([[g,{section:sec}]],g.item+" moved to "+sec);
 }
 
 let editing=null;
@@ -534,7 +531,7 @@ function openForm(g){
   if(!mcp||!loaded){toast("Connect to your sheet first");return}
   editing=g||null;const f=$("form");
   $("fTitle").textContent=g?"Edit gift":"Add a gift";$("fDel").hidden=!g;
-  f.item.value=g?g.item:"";f.for.value=g?g.for:"Ophelia";f.section.value=g?(SECNAMES.includes(g.section)?g.section:"To sort"):"From Santa";
+  f.item.value=g?g.item:"";f.for.value=g?g.for:(KIDS.includes(view)?view:"Cooper");f.section.value=g?(SECNAMES.includes(g.section)?g.section:"To sort"):(KIDS.includes(view)?tab:"From Santa");
   f.price.value=g&&g.price!=null?g.price:"";f.shop.value=g?g.shop:"";f.notes.value=g?g.notes:"";f.main.checked=g?g.main:false;
   $("dlg").showModal();if(!g)f.item.focus();
 }
@@ -558,7 +555,7 @@ $("form").addEventListener("submit",async e=>{
       let row=ids.length+1;while(row>2&&!ids[row-2])row--;
       await put(`A${row}:J${row}`,[[id,f.for.value,item,f.section.value,p??"",f.shop.value.trim(),"Not ordered",f.notes.value.trim(),f.main.checked,""]]);
       gifts.push({row,id,for:f.for.value,item,section:f.section.value,price:p,shop:f.shop.value.trim(),status:0,notes:f.notes.value.trim(),main:f.main.checked,pair:"",ord:row*10});
-      if(f.section.value!==tab)setTimeout(()=>setTab(f.section.value),0);
+      if(f.section.value!==tab&&KIDS.includes(view))setTimeout(()=>setTab(f.section.value),0);
       toast("Added "+item);
     }
     $("dlg").close();render();await load(true,gifts.length);
