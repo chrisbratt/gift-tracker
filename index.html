@@ -90,6 +90,7 @@ main{padding:14px 0 calc(96px + env(safe-area-inset-bottom))}
 .row .star{color:var(--berry);margin-right:4px}
 .sub{font-size:13px;color:var(--mute);margin-top:1px;display:flex;flex-wrap:wrap;gap:0 6px}
 .sub b{color:var(--ink);font-weight:600}
+.shr{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--pine2);border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:2px}
 .who{font-weight:700}.who.c{color:var(--coo)}.who.o{color:var(--oph)}
 .notes{font-size:13px;color:var(--mute);font-style:italic;margin-top:1px}
 mark{background:#ffe58a;color:#17201b;border-radius:3px;padding:0 1px}
@@ -352,12 +353,12 @@ function filters(){
 
 function hi(s){const q=F.q.trim();const e=esc(s);if(!q)return e;
   const re=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");return e.replace(re,m=>`<mark>${m}</mark>`)}
-function row(g,showKid){
+function row(g,showKid,noShr){
   const bits=[];
-  if(showKid)bits.push(g.for==="Both"?'<span class="who">Both</span>':`<span class="who ${g.for==="Cooper"?"c":"o"}">${g.for}</span>`);
-  if(g.price!=null)bits.push(`<b>${money(g.price)}</b>`);if(g.shop)bits.push(hi(g.shop));if(g.for==="Both"&&!showKid)bits.push("for both");
+  if(showKid&&g.for!=="Both")bits.push(`<span class="who ${g.for==="Cooper"?"c":"o"}">${g.for}</span>`);
+  if(g.price!=null)bits.push(`<b>${money(g.price)}</b>`);if(g.shop)bits.push(hi(g.shop));
   return `<div class="row${sel.has(g.id)?" sel":""}${g._busy?" busy":""}" data-id="${esc(g.id)}">
-   <div class="tx"><h3>${g.main?'<span class="star" title="Main gift">★</span>':""}${hi(g.item)}</h3>${bits.length?`<div class="sub">${bits.join("<span>·</span>")}</div>`:""}${g.notes?`<div class="notes">${hi(g.notes)}</div>`:""}</div>
+   <div class="tx"><h3>${g.for==="Both"&&!noShr?'<span class="shr">Shared</span>':""}${g.main?'<span class="star" title="Main gift">★</span>':""}${hi(g.item)}</h3>${bits.length?`<div class="sub">${bits.join("<span>·</span>")}</div>`:""}${g.notes?`<div class="notes">${hi(g.notes)}</div>`:""}</div>
    <div class="st" role="group" aria-label="Status">${[1,2,3].map(i=>`<button class="sb${i<=g.status?" done":""}${i===3?" w":""}" data-step="${i}" aria-pressed="${i<=g.status}" aria-label="${STEPS[i]}" title="${STEPS[i]}"><i>${ICONS[i]}</i></button>`).join("")}</div></div>`;
 }
 
@@ -367,6 +368,8 @@ function tracker(){
   const pl=(L,l,s)=>`<div class="pl${s===3?" w":""}"><span>${l}</span><div class="bar"><i style="width:${L.length?at(L,s)/L.length*100:0}%"></i></div><span>${at(L,s)}/${L.length}</span></div>`;
   const prog=L=>`<div class="prog">${pl(L,"Ordered",1)}${pl(L,"Delivered",2)}${pl(L,"Wrapped",3)}</div>`;
   return `${KIDS.map(k=>{const L=mineOf(k);return `<a class="kg" href="#" data-view="${k}"><div class="kt"><span class="av" style="background:${KCOL[k]}">${k[0]}</span><strong>${k}</strong><span><b>${money(kidTot(gifts,k,1))}</b> of ${money(kidTot(gifts,k))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>${prog(L)}</a>`}).join("")}
+  ${(()=>{const B=gifts.filter(g=>g.for==="Both").sort((a,b)=>order(a)-order(b));if(!B.length)return "";
+    return `<div class="group"><div class="kt" style="padding-bottom:8px"><span class="av" style="background:var(--pine2)">S</span><strong>Shared</strong><span><b>${money(sumP(B,1))}</b> of ${money(sumP(B))}</span></div>${B.map(g=>row(g,false,true)).join("")}</div>`})()}
   <div class="group tbl"><div class="kt" style="padding-bottom:4px"><strong>Spend by section</strong><span>shared gifts split in half</span></div><table><tr><th></th>${KIDS.map(k=>`<th>${k}</th>`).join("")}<th>Total</th></tr>
   ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(n)}<br><small>${L.length} gifts</small></td>${KIDS.map(k=>`<td>${money(kidTot(L,k))}</td>`).join("")}<td><b>${money(sumP(L))}</b></td></tr>`}).join("")}
   <tr class="t"><td>Total</td>${KIDS.map(k=>`<td>${money(kidTot(gifts,k))}</td>`).join("")}<td>${money(all)}</td></tr></table></div>
