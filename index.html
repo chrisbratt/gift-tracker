@@ -126,7 +126,7 @@ mark{background:#ffe58a;color:#17201b;border-radius:3px;padding:0 1px}
 .pl.w .bar i{background:var(--berry)}
 .tbl{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:10px 12px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:10px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 th{border-top:0;font-size:12px;color:var(--mute);font-weight:700}
 th:first-child,td:first-child{text-align:left;white-space:normal}
 td small{color:var(--mute)}
@@ -134,7 +134,7 @@ tr.t td{font-weight:800}
 
 /* bottom tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;font-weight:700;color:var(--mute);min-height:56px}
 .tab .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;opacity:.55}
 .tab svg{width:26px;height:26px}
@@ -230,7 +230,8 @@ const SHEET="1u-G9QalIM6Msuf-kxdnS-o_9GFKla6I4Hbs41YgQDAo", SRV="Google Sheets",
 const STEPS=["Not ordered","Ordered","Delivered","Wrapped"];
 const SECNAMES=["Christmas Eve Box","Stocking","From Santa","From Mummy & Daddy","To sort"];
 const SHORT={"To sort":"To sort","Christmas Eve Box":"Eve box","Stocking":"Stocking","From Santa":"Santa","From Mummy & Daddy":"Mum & Dad"};
-const KIDS=["Cooper","Ophelia"],VIEWS=["Overview",...KIDS],KCOL={Cooper:"var(--coo)",Ophelia:"var(--oph)"};
+const KIDS=["Cooper","Ophelia","Shared"],VIEWS=["Overview",...KIDS],KCOL={Cooper:"var(--coo)",Ophelia:"var(--oph)",Shared:"var(--pine2)"};
+const FOR={Cooper:"Cooper",Ophelia:"Ophelia",Shared:"Both"};
 const ICONS=['',
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.5h10.6L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
@@ -251,7 +252,7 @@ const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clea
 const values=p=>{if(p&&p.content&&!p.values)p=p.content;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){}}return (p&&p.values)||[]};
 const byId=id=>gifts.find(g=>g.id===id);
 const order=g=>(g.main?0:1e7)+g.ord;
-const mineOf=k=>gifts.filter(g=>g.for===k||g.for==="Both");
+const mineOf=k=>gifts.filter(g=>g.for===FOR[k]);
 
 function parse(rows){
   const out=[];
@@ -322,7 +323,8 @@ async function change(list,msg){
   list.forEach(([g])=>g._busy=false);render();mcp.invalidate(SRV,"get_values").catch(()=>{});
 }
 
-const kidTot=(list,k,ord)=>list.reduce((a,g)=>a+((ord&&g.status<1)?0:g.for===k?(g.price||0):g.for==="Both"?(g.price||0)/2:0),0);
+const kidTot=(list,k,ord)=>sumP(list.filter(g=>g.for===FOR[k]),ord);
+const m0=n=>"£"+Math.round(n).toLocaleString("en-GB");
 const sumP=(L,ord)=>L.reduce((a,g)=>a+(ord&&g.status<1?0:(g.price||0)),0);
 const at=(L,s)=>L.filter(g=>g.status>=s).length;
 
@@ -358,7 +360,7 @@ function row(g,showKid,noShr){
   if(showKid&&g.for!=="Both")bits.push(`<span class="who ${g.for==="Cooper"?"c":"o"}">${g.for}</span>`);
   if(g.price!=null)bits.push(`<b>${money(g.price)}</b>`);if(g.shop)bits.push(hi(g.shop));
   return `<div class="row${sel.has(g.id)?" sel":""}${g._busy?" busy":""}" data-id="${esc(g.id)}">
-   <div class="tx"><h3>${g.for==="Both"&&!noShr?'<span class="shr">Shared</span>':""}${g.main?'<span class="star" title="Main gift">★</span>':""}${hi(g.item)}</h3>${bits.length?`<div class="sub">${bits.join("<span>·</span>")}</div>`:""}${g.notes?`<div class="notes">${hi(g.notes)}</div>`:""}</div>
+   <div class="tx"><h3>${g.for==="Both"&&view!=="Shared"?'<span class="shr">Shared</span>':""}${g.main?'<span class="star" title="Main gift">★</span>':""}${hi(g.item)}</h3>${bits.length?`<div class="sub">${bits.join("<span>·</span>")}</div>`:""}${g.notes?`<div class="notes">${hi(g.notes)}</div>`:""}</div>
    <div class="st" role="group" aria-label="Status">${[1,2,3].map(i=>`<button class="sb${i<=g.status?" done":""}${i===3?" w":""}" data-step="${i}" aria-pressed="${i<=g.status}" aria-label="${STEPS[i]}" title="${STEPS[i]}"><i>${ICONS[i]}</i></button>`).join("")}</div></div>`;
 }
 
@@ -368,11 +370,9 @@ function tracker(){
   const pl=(L,l,s)=>`<div class="pl${s===3?" w":""}"><span>${l}</span><div class="bar"><i style="width:${L.length?at(L,s)/L.length*100:0}%"></i></div><span>${at(L,s)}/${L.length}</span></div>`;
   const prog=L=>`<div class="prog">${pl(L,"Ordered",1)}${pl(L,"Delivered",2)}${pl(L,"Wrapped",3)}</div>`;
   return `${KIDS.map(k=>{const L=mineOf(k);return `<a class="kg" href="#" data-view="${k}"><div class="kt"><span class="av" style="background:${KCOL[k]}">${k[0]}</span><strong>${k}</strong><span><b>${money(kidTot(gifts,k,1))}</b> of ${money(kidTot(gifts,k))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>${prog(L)}</a>`}).join("")}
-  ${(()=>{const B=gifts.filter(g=>g.for==="Both").sort((a,b)=>order(a)-order(b));if(!B.length)return "";
-    return `<div class="group"><div class="kt" style="padding-bottom:8px"><span class="av" style="background:var(--pine2)">S</span><strong>Shared</strong><span><b>${money(sumP(B,1))}</b> of ${money(sumP(B))}</span></div>${B.map(g=>row(g,false,true)).join("")}</div>`})()}
-  <div class="group tbl"><div class="kt" style="padding-bottom:4px"><strong>Spend by section</strong><span>shared gifts split in half</span></div><table><tr><th></th>${KIDS.map(k=>`<th>${k}</th>`).join("")}<th>Total</th></tr>
-  ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(n)}<br><small>${L.length} gifts</small></td>${KIDS.map(k=>`<td>${money(kidTot(L,k))}</td>`).join("")}<td><b>${money(sumP(L))}</b></td></tr>`}).join("")}
-  <tr class="t"><td>Total</td>${KIDS.map(k=>`<td>${money(kidTot(gifts,k))}</td>`).join("")}<td>${money(all)}</td></tr></table></div>
+  <div class="group tbl"><div class="kt" style="padding-bottom:4px"><strong>Spend by section</strong></div><table><tr><th></th>${KIDS.map(k=>`<th>${k}</th>`).join("")}<th>Total</th></tr>
+  ${secs.map(n=>{const L=gifts.filter(g=>g.section===n);return `<tr><td>${esc(SHORT[n]||n)}<br><small>${L.length} gifts</small></td>${KIDS.map(k=>`<td>${m0(kidTot(L,k))}</td>`).join("")}<td><b>${m0(sumP(L))}</b></td></tr>`}).join("")}
+  <tr class="t"><td>Total</td>${KIDS.map(k=>`<td>${m0(kidTot(gifts,k))}</td>`).join("")}<td>${m0(all)}</td></tr></table></div>
 `;
 }
 
@@ -417,7 +417,7 @@ function draw(){
     let h=secs.map(n=>{const l=L.filter(g=>g.section===n).sort((a,b)=>order(a)-order(b));if(!l.length)return "";
       return `<div class="gh"><span>${esc(n)}</span><span>${l.length}</span></div><div class="group">${l.map(g=>row(g,!kidView)).join("")}</div>`}).join("");
     if(!h)h=`<div class="msg">Nothing matches${kidView?" for "+view:""}.</div>`;
-    if(kidView){const o=KIDS.find(k=>k!==view),m=gifts.filter(g=>g.for===o&&match(g)).length;if(m)h+=`<button class="more" data-view="${o}">${m} ${m===1?"match":"matches"} for ${o} ›</button>`}
+    if(kidView)KIDS.filter(k=>k!==view).forEach(o=>{const m=mineOf(o).filter(match).length;if(m)h+=`<button class="more" data-view="${o}" style="margin-bottom:8px">${m} ${m===1?"match":"matches"} in ${o} ›</button>`});
     $("out").innerHTML=h;return;
   }
   const l=L.filter(g=>g.section===tab).sort((a,b)=>order(a)-order(b));
@@ -504,7 +504,7 @@ function openForm(g){
   if(!mcp||!loaded){toast("Connect to your sheet first");return}
   editing=g||null;
   $("fTitle").textContent=g?"Edit gift":"Add a gift";$("fDel").hidden=!g;
-  $("fItem").value=g?g.item:"";$("fFor").value=g?g.for:(KIDS.includes(view)?view:"Cooper");
+  $("fItem").value=g?g.item:"";$("fFor").value=g?g.for:(FOR[view]||"Cooper");
   $("fSec").value=g?(SECNAMES.includes(g.section)?g.section:"To sort"):(KIDS.includes(view)&&SECNAMES.includes(tab)?tab:"From Santa");
   $("fPrice").value=g&&g.price!=null?g.price:"";$("fShop").value=g?g.shop:"";$("fNotes").value=g?g.notes:"";$("fMain").checked=g?g.main:false;
   $("dlg").showModal();if(!g)$("fItem").focus();
